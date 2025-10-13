@@ -1,6 +1,6 @@
 # 创建引擎库
 # STATIC 表示静态库（.a / .lib）。add_library 的类型可为：STATIC、SHARED（动态库）
-file(GLOB SOURCES
+file(GLOB_RECURSE SOURCES
     src/Hazel/*.cpp
 )
 
