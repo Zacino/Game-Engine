@@ -7,6 +7,10 @@
 
 namespace Hazel {
 
+	/**
+	 * 这里把抽象接口实例化为mac平台接口
+	 *  同时定义了自己的WindowData
+	 */
 	class MacWindow : public Window
 	{
 	public:
@@ -15,15 +19,19 @@ namespace Hazel {
 
 		void OnUpdate() override;
 
-		unsigned int GetWidth() const override { return m_Data.Width; }
-		unsigned int GetHeight() const override { return m_Data.Height; }
+		inline unsigned int GetWidth() const override { return m_Data.Width; }
+		inline unsigned int GetHeight() const override { return m_Data.Height; }
 
-		// Window attributes
-		void SetEventCallback(const EventCallbackFn& callback) override { m_Data.EventCallback = callback; }
+		/**
+		 * 在application中 给 macWindow 设置回调函数
+		 * 这里将回调函数保存到WindowData里，用于后续触发
+		 */
+		inline void SetEventCallback(const EventCallbackFn& callback) override { m_Data.EventCallback = callback; }
+
 		void SetVSync(bool enabled) override;
 		bool IsVSync() const override;
 
-		virtual void* GetNativeWindow() const { return m_Window; }
+		void* GetNativeWindow() const override { return m_Window; }
 
         
 	private:
