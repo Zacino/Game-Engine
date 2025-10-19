@@ -2,10 +2,12 @@
 # STATIC 表示静态库（.a / .lib）。add_library 的类型可为：STATIC、SHARED（动态库）
 file(GLOB_RECURSE SOURCES
     src/Hazel/*.cpp
+    src/Platform/*.cpp
 )
 
-# 先找到 spdlog
-find_package(spdlog REQUIRED)
+# 依赖库
+find_package(spdlog REQUIRED) # 日志库
+find_package(glfw3 REQUIRED) # glfw
 
 add_library(Hazel  SHARED ${SOURCES})
 
@@ -17,4 +19,8 @@ target_include_directories(Hazel PUBLIC
 # 链接外部依赖（如 OpenGL、GLFW 等）
 target_link_libraries(Hazel PUBLIC 
     spdlog::spdlog
+    glfw
 )
+
+# 预编译头文件设置（关键）
+target_precompile_headers(Hazel PRIVATE src/hzpch.h)
