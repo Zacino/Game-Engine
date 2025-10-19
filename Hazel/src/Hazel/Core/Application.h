@@ -1,16 +1,24 @@
 #pragma once
 
+#include "Base.h"
+#include "Window.h"
+
 namespace Hazel
 {
     class Application
     {
-    private:
-        /* data */
-    public:
-        Application(/* args */);
-        virtual ~Application();
+        private:
+            /* data */
+        public:
+            Application(/* args */);
+            virtual ~Application();
 
-        void Run();
+            void Run();
+
+        private:
+            std::unique_ptr<Window> m_Window;
+            bool m_Runing = true;
+
     };
 
     // 这个 CreateApplication() 是定义在 命名空间 Hazel 下的 普通函数，不是类 Application 的成员。

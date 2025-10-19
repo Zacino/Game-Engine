@@ -1,14 +1,26 @@
 # 创建引擎库
 # STATIC 表示静态库（.a / .lib）。add_library 的类型可为：STATIC、SHARED（动态库）
-file(GLOB SOURCES
+file(GLOB_RECURSE SOURCES
     src/Hazel/*.cpp
+    src/Platform/*.cpp
 )
-add_library(Hazel  SHARED ${SOURCES} )
+
+# 依赖库
+find_package(spdlog REQUIRED) # 日志库
+find_package(glfw3 REQUIRED) # glfw
+
+add_library(Hazel  SHARED ${SOURCES})
 
 # 对外公开 include 路径（方便 Sandbox 使用 Hazel 的头文件  target_link_libraries(... Hazel)）
 target_include_directories(Hazel PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-# 你也可以链接外部依赖（如 OpenGL、GLFW 等）
-# target_link_libraries(Engine PRIVATE glfw)
+# 链接外部依赖（如 OpenGL、GLFW 等）
+target_link_libraries(Hazel PUBLIC 
+    spdlog::spdlog
+    glfw
+)
+
+# 预编译头文件设置（关键）
+target_precompile_headers(Hazel PRIVATE src/hzpch.h)
