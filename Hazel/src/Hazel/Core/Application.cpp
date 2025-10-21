@@ -18,16 +18,40 @@ namespace Hazel
     {
     }
 
+    // 事件派发
     void Application::OnEvent(Event& e)
     {
         HZ_CORE_INFO("{0}", e.ToString());
+
+        // 再把事件给层（逆序，使 Overlay/UI 先吃掉输入）
+        for (auto it = m_LayerStack.rbegin(); it != m_LayerStack.rend(); ++it)
+		{
+			if (e.Handled) 
+				break;
+			(*it)->OnEvent(e);
+		}
     }
+
+    void Application::PushLayer(Layer* layer)
+	{
+		m_LayerStack.PushLayer(layer);
+		// layer->OnAttach();
+	}
+
+    void Application::PushOverLayer(Layer* layer)
+	{
+		m_LayerStack.PushOverlay(layer);
+		// layer->OnAttach();
+	}
 
     void Application::Run() 
     {
         while (m_Runing)
         {
-            /* code */
+            // 更新（正序：底层到顶层）
+            for (Layer* layer : m_LayerStack)
+                layer->OnUpdate();
+
             m_Window->OnUpdate();
         }
         

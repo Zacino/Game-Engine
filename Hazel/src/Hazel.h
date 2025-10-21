@@ -15,5 +15,7 @@
 
 
 #include "Hazel/Core/Application.h"
+#include "Hazel/Core/Layer.h"
+#include "Hazel/Core/LayerStack.h"
 
 

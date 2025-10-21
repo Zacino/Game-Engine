@@ -2,6 +2,8 @@
 
 #include "Base.h"
 #include "Window.h"
+#include "Layer.h"
+#include "LayerStack.h"
 
 namespace Hazel
 {
@@ -16,9 +18,13 @@ namespace Hazel
             void Run();
             void OnEvent(Event& e);
 
+            void PushLayer(Layer* layer);
+            void PushOverLayer(Layer* layer);
+
         private:
             std::unique_ptr<Window> m_Window;
             bool m_Runing = true;
+            LayerStack m_LayerStack;
 
     };
 
