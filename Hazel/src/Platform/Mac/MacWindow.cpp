@@ -1,11 +1,15 @@
 #include "hzpch.h"
+#include "Hazel/Core/Base.h"
 // #include "Haz.h"
+#include <glad/glad.h>
 #include "Platform/Mac/MacWindow.h"
 
 
 #include "Hazel/Events/ApplicationEvent.h"
 #include "Hazel/Events/MouseEvent.h"
 #include "Hazel/Events/KeyEvent.h"
+
+
 
 
 namespace Hazel {
@@ -38,12 +42,11 @@ namespace Hazel {
 
 		if (s_init == false)
 		{
-            // 显式请求 OpenGL 核心模式，以确保着色器能够正常工作
-            glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-            glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-            glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-			int success = glfwInit();
+			glfwInit();
+			glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+			glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+			glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+			glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE); // macOS 必须
 			// HZ_CORE_ASSERT(success, "Could not initialize GLFW!");
 
 			// glfwSetErrorCallback，接受一个函数指针，函数签名（两个函数的返回类型、参数类型、参数个数、参数顺序都完全一样。）一致即可
@@ -53,7 +56,9 @@ namespace Hazel {
 
         m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
         glfwMakeContextCurrent(m_Window);
-
+		int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+		// HZ_CORE_INFO("GL Version: {}", (const char*)glGetString(GL_VERSION));
+		// HZ_CORE_CRITICAL(status);
 		/**
 		 * 在 GLFW 里，你可以为每个窗口存一块“用户自定义数据”指针：
 		 * 让 GLFW 的 C 接口 能“记住”并访问你 C++ 类（Window）中的自定义数据（m_Data）。

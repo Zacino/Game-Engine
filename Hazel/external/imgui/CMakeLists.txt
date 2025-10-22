@@ -1,0 +1,21 @@
+# ImGui 静态库（含后端）
+add_library(imgui STATIC
+    imgui.cpp
+    imgui_draw.cpp
+    imgui_tables.cpp
+    imgui_widgets.cpp
+    imgui_demo.cpp
+    imgui_impl_glfw.cpp
+    imgui_impl_opengl3.cpp
+)
+
+target_include_directories(imgui PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}            # imgui.h 等
+)
+
+# 使用 GLAD 作为 OpenGL loader
+target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_LOADER_GLAD)
+
+# 依赖：glfw / OpenGL / glad
+find_package(OpenGL REQUIRED)
+target_link_libraries(imgui PUBLIC glfw OpenGL::GL glad)

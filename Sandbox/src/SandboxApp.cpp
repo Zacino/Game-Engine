@@ -31,6 +31,7 @@ public:
 SandboxApp::SandboxApp(/* args */)
 {
     PushLayer(new ExampleLayer());
+    PushLayer(new Hazel::ImGuiLayer());
 }
 
 SandboxApp::~SandboxApp()
