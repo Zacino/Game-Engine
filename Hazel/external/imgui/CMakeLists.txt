@@ -18,4 +18,4 @@ target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_LOADER_GLAD)
 
 # 依赖：glfw / OpenGL / glad
 find_package(OpenGL REQUIRED)
-target_link_libraries(imgui PUBLIC glfw OpenGL::GL glad)
+target_link_libraries(imgui PRIVATE glfw OpenGL::GL glad)

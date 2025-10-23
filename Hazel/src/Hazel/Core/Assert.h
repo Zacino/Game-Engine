@@ -1,7 +1,5 @@
 #pragma once
 
-#include "Hazel/Core/Base.h"
-
 #include <filesystem>
 
 #define HZ_ENABLE_ASSERTS

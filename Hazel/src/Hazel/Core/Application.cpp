@@ -1,6 +1,8 @@
 #include "Application.h"
 #include "Base.h"
 
+#include "Platform/Mac/MacInput.h"
+
 namespace Hazel
 {
 // std::bind 可以把一个函数（尤其是类的成员函数）绑定到对象上，生成一个可调用对象
@@ -24,6 +26,9 @@ namespace Hazel
     }
 
     // 事件派发
+    // 底层产生事件时（glfw回调）会生成event实例，然后通过在m_Window设置的回调来到application 里的OnEvent函数处理这个event
+    // 这里会遍历层，调用每个层的onEvent函数看每个层是否处理
+    // 如果某一层处理，这个event的handle就会为true，事件处理完毕
     void Application::OnEvent(Event& e)
     {
         HZ_CORE_INFO("{0}", e.ToString());
@@ -56,6 +61,9 @@ namespace Hazel
             // 更新（正序：底层到顶层）
             for (Layer* layer : m_LayerStack)
                 layer->OnUpdate();
+
+            auto[x, y] = Input::GetMousePosition();
+            HZ_CORE_TRACE("{0}, {1}", x, y);
 
             m_Window->OnUpdate();
         }
