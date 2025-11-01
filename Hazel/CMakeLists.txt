@@ -8,6 +8,7 @@ file(GLOB_RECURSE SOURCES
 # 依赖库
 find_package(spdlog REQUIRED) # 日志库
 find_package(glfw3 REQUIRED) # glfw
+find_package(glm CONFIG REQUIRED)
 
 add_library(Hazel  SHARED ${SOURCES})
 
@@ -26,6 +27,7 @@ target_link_libraries(Hazel PUBLIC
     glfw
     glad # 这表示 Hazel 库 依赖 glad，同时 glad 的头文件路径已经被设置为 PUBLIC（即对外可见）。
     imgui
+    glm::glm
 )
 
 # 预编译头文件设置（关键）

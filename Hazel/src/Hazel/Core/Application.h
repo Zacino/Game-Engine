@@ -4,6 +4,7 @@
 #include "Window.h"
 #include "Layer.h"
 #include "LayerStack.h"
+#include "Hazel/ImGui/ImGuiLayer.h"
 
 namespace Hazel
 {
@@ -19,7 +20,7 @@ namespace Hazel
             void OnEvent(Event& e);
 
             void PushLayer(Layer* layer);
-            void PushOverLayer(Layer* layer);
+            void PushOverlay(Layer* layer);
 
             Window& GetWindow() { return *m_Window; }
 
@@ -27,6 +28,7 @@ namespace Hazel
 
         private:
             std::unique_ptr<Window> m_Window;
+            ImGuiLayer* m_ImGuiLayer;
             bool m_Runing = true;
             LayerStack m_LayerStack;
 

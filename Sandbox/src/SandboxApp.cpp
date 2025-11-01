@@ -1,5 +1,7 @@
 #include <Hazel.h>// 引入 Hazel 的头文件（PUBLIC 已经让我们能找到它）
 
+#include <imgui.h>
+
 class ExampleLayer : public Hazel::Layer
 {
 private:
@@ -16,6 +18,13 @@ public:
     {
         HZ_TRACE("{0}", e.ToString());
     }
+
+    virtual void OnImGuiRender() override
+	{
+		ImGui::Begin("Test");
+		ImGui::Text("Hello World");
+		ImGui::End();
+	}
 };
 
 
@@ -31,7 +40,6 @@ public:
 SandboxApp::SandboxApp(/* args */)
 {
     PushLayer(new ExampleLayer());
-    PushLayer(new Hazel::ImGuiLayer());
 }
 
 SandboxApp::~SandboxApp()

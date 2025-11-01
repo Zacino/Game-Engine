@@ -22,6 +22,7 @@ namespace Hazel {
         virtual void OnDetach() {}             // 从栈移除时
         virtual void OnUpdate() {}              // 每帧更新
         virtual void OnEvent(Event& e) {}  // 事件分发入口
+        virtual void OnImGuiRender() {}
 
 		const std::string& GetName() const { return m_DebugName; }
 	protected:
