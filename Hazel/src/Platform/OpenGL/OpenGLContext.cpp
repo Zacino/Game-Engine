@@ -26,7 +26,7 @@ namespace Hazel {
 	// 	HZ_CORE_INFO("  Vendor: {0}", reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
 	// 	HZ_CORE_INFO("  Renderer: {0}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
 	// 	HZ_CORE_INFO("  Version: {0}", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
-	// }
+	}
 
 	void OpenGLContext::SwapBuffers()
 	{
