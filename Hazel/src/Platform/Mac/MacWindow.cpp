@@ -59,7 +59,7 @@ namespace Hazel {
         m_Context = new OpenGLContext(m_Window);
 		m_Context->Init();
 		int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
-		// HZ_CORE_INFO("GL Version: {}", (const char*)glGetString(GL_VERSION));
+		HZ_CORE_INFO("GL Version: {}", (const char*)glGetString(GL_VERSION));
 		// HZ_CORE_CRITICAL(status);
 		/**
 		 * 在 GLFW 里，你可以为每个窗口存一块“用户自定义数据”指针：

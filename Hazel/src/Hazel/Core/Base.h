@@ -25,6 +25,8 @@
 // #else
 // 	#define HZ_DEBUGBREAK()
 // #endif
+// #define HZ_DEBUGBREAK() __builtin_debugtrap()
+// #define HZ_EXPAND_MACRO(x) x
 
 #define BIT(x) (1 << x)
 #define HZ_BIND_EVENT_FN(fn) std::bind(&fn, this, std::placeholders::_1)

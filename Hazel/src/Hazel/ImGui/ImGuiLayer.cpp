@@ -52,6 +52,7 @@ namespace Hazel {
 
 		ImGui_ImplGlfw_InitForOpenGL(window, true);
 		ImGui_ImplOpenGL3_Init("#version 410");
+		// HZ_CORE_INFO("ImGuiLayer::OnAttach end");
 	}
 
 	void ImGuiLayer::OnDetach()
