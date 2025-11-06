@@ -12,11 +12,11 @@ namespace Hazel {
 	{
 		switch (Renderer::GetAPI())
 		{
-			case RendererAPI::API::None:    HZ_CORE_ASSERT(false, "RendererAPI::None is currently not supported!"); return nullptr;
-			case RendererAPI::API::OpenGL:  return new OpenGLVertexBuffer(vertices, size);
+			case RendererAPI::None:   HZ_CORE_INFO("none api");return nullptr;
+			case RendererAPI::OpenGL:  HZ_CORE_INFO("opengl api");return new OpenGLVertexBuffer(vertices, size);
 		}
 
-		HZ_CORE_ASSERT(false, "Unknown RendererAPI!");
+		// HZ_CORE_ASSERT(false, "Unknown RendererAPI!");
 		return nullptr;
 	}
 
@@ -24,11 +24,12 @@ namespace Hazel {
 	{
 		switch (Renderer::GetAPI())
 		{
-			case RendererAPI::API::None:    HZ_CORE_ASSERT(false, "RendererAPI::None is currently not supported!"); return nullptr;
-			case RendererAPI::API::OpenGL:  return new OpenGLIndexBuffer(indices, size);
+			// HZ_CORE_ASSERT(false, "RendererAPI::None is currently not supported!"); 
+			case RendererAPI::None:    return nullptr;
+			case RendererAPI::OpenGL:  return new OpenGLIndexBuffer(indices, size);
 		}
 
-		HZ_CORE_ASSERT(false, "Unknown RendererAPI!");
+		// HZ_CORE_ASSERT(false, "Unknown RendererAPI!");
 		return nullptr;
 	}
 
