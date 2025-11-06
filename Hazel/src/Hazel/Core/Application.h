@@ -5,20 +5,16 @@
 #include "Layer.h"
 #include "LayerStack.h"
 #include "Hazel/ImGui/ImGuiLayer.h"
-#include "Hazel/Renderer/Shader.h"
-#include "Hazel/Renderer/Buffer.h"
-#include "Hazel/Renderer/VertexArray.h"
-#include "Hazel/Renderer/OrthographicCamera.h"
+
+#include "Hazel/Core/Timestep.h"
 
 namespace Hazel
 {
     class Application
     {
-        private:
-            /* data */
         public:
             Application(/* args */);
-            virtual ~Application();
+            virtual ~Application() = default;
 
             void Run();
             void OnEvent(Event& e);
@@ -35,13 +31,7 @@ namespace Hazel
             ImGuiLayer* m_ImGuiLayer;
             bool m_Runing = true;
             LayerStack m_LayerStack;
-
-            std::shared_ptr<Shader> m_Shader;
-            std::shared_ptr<VertexArray> m_VertexArray;
-
-            std::shared_ptr<Shader> m_BlueShader;
-            std::shared_ptr<VertexArray> m_SquareVA;
-            OrthographicCamera m_Camera;
+            float m_LastFrameTime = 0.0f;
 
             static Application* s_Instance;
 

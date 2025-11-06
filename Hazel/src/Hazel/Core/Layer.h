@@ -2,6 +2,7 @@
 
 #include "Base.h"
 #include "Hazel/Events/Event.h"
+#include "Hazel/Core/Timestep.h"
 
 namespace Hazel {
 
@@ -20,7 +21,7 @@ namespace Hazel {
 
 		virtual void OnAttach() {}             // 加入栈时
         virtual void OnDetach() {}             // 从栈移除时
-        virtual void OnUpdate() {}              // 每帧更新
+        virtual void OnUpdate(Timestep ts) {}              // 每帧更新
         virtual void OnEvent(Event& e) {}  // 事件分发入口
         virtual void OnImGuiRender() {}
 
