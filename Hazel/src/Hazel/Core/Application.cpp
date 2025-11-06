@@ -1,7 +1,7 @@
 #include "Application.h"
 #include "Base.h"
 
-#include <glad/glad.h>
+#include "Hazel/Renderer/Renderer.h"
 #include "Platform/Mac/MacInput.h"
 
 namespace Hazel
@@ -170,16 +170,18 @@ namespace Hazel
         HZ_CORE_INFO("==== Application::Run begin ====");
         while (m_Runing)
         {
-            glClearColor(0.1f, 0.1f, 0.1f, 0.5);
-			glClear(GL_COLOR_BUFFER_BIT);
+            RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
+			RenderCommand::Clear();
+
+			Renderer::BeginScene();
 
 			m_BlueShader->Bind();
 			m_SquareVA->Bind();
-			glDrawElements(GL_TRIANGLES, m_SquareVA->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::Submit(m_SquareVA);
 
             m_Shader->Bind();
-            m_VertexArray->Bind();
-			glDrawElements(GL_TRIANGLES, m_VertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+            Renderer::Submit(m_VertexArray);
+			Renderer::EndScene();
 
             // 更新（正序：底层到顶层）
             for (Layer* layer : m_LayerStack)
