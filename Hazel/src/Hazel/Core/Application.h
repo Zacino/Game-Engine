@@ -3,10 +3,10 @@
 #include "Base.h"
 #include "Window.h"
 #include "Layer.h"
+#include "Timestep.h"
 #include "LayerStack.h"
 #include "Hazel/ImGui/ImGuiLayer.h"
 
-#include "Hazel/Core/Timestep.h"
 
 namespace Hazel
 {
