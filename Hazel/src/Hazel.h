@@ -10,9 +10,9 @@
  // 预编译头
 #include "hzpch.h"
 
-// ---Entry Point---------------------
-#include "Hazel/Core/EntryPoint.h"
-// -----------------------------------
+// // ---Entry Point---------------------
+// #include "Hazel/Core/EntryPoint.h"
+// // -----------------------------------
 
 #include "Hazel/Core/Input.h"
 #include "Hazel/Core/KeyCodes.h"
@@ -22,6 +22,7 @@
 
 // ---Renderer------------------------
 #include "Hazel/Renderer/Renderer.h"
+#include "Hazel/Renderer/Renderer2D.h"
 #include "Hazel/Renderer/RenderCommand.h"
 
 #include "Hazel/Renderer/Buffer.h"

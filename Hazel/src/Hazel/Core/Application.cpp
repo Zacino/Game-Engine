@@ -37,6 +37,9 @@ namespace Hazel
     {
 		// 引擎中事件log日志
         // HZ_CORE_INFO("{0}", e.ToString());
+        EventDispatcher dispatcher(e);
+		dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
+        dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(OnWindowResize));
 
         // 再把事件给层（逆序，使 Overlay/UI 先吃掉输入）
         for (auto it = m_LayerStack.rbegin(); it != m_LayerStack.rend(); ++it)
@@ -69,21 +72,40 @@ namespace Hazel
 			m_LastFrameTime = time;
 
             // 更新（正序：底层到顶层）
-            // HZ_CORE_INFO("==== on layer Update ====");
-            for (Layer* layer : m_LayerStack)
-				layer->OnUpdate(timestep);
+            if (!m_Minimized)
+			{
+				for (Layer* layer : m_LayerStack)
+					layer->OnUpdate(timestep);
+			}
             
             m_ImGuiLayer->Begin();
-            // HZ_CORE_INFO("==== on imgui Update ====");
 			for (Layer* layer : m_LayerStack)
 				layer->OnImGuiRender();
 			m_ImGuiLayer->End();
 
-            // HZ_CORE_INFO("==== on Update ====");
             m_Window->OnUpdate();
         }
-        
     }
+
+    bool Application::OnWindowClose(WindowCloseEvent& e)
+	{
+        m_Runing  =false;
+		return true;
+	}
+
+    bool Application::OnWindowResize(WindowResizeEvent& e)
+	{
+		if (e.GetWidth() == 0 || e.GetHeight() == 0)
+		{
+			m_Minimized = true;
+			return false;
+		}
+
+		m_Minimized = false;
+		Renderer::OnWindowResize(e.GetWidth(), e.GetHeight());
+
+		return false;
+	}
 
 
 } // namespace Hazel
