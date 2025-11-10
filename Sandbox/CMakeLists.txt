@@ -1,6 +1,7 @@
 # 构建游戏可执行文件
 add_executable(Sandbox
     src/SandboxApp.cpp
+    src/Sandbox2D.cpp
 )
 
 # 链接刚才的引擎库

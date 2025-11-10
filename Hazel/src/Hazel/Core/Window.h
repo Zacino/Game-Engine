@@ -23,6 +23,7 @@ namespace Hazel {
 	class Window
 	{
 	public:
+		// 定义函数对象，参数为Event，返回void
 		using EventCallbackFn = std::function<void(Event&)>;
 
 		virtual ~Window() = default;
@@ -32,7 +33,7 @@ namespace Hazel {
 		virtual uint32_t GetWidth() const = 0;
 		virtual uint32_t GetHeight() const = 0;
 
-		// Window attributes
+		// 设置回调函数，参数是一个可调用对象
 		virtual void SetEventCallback(const EventCallbackFn& callback) = 0;
 		virtual void SetVSync(bool enabled) = 0;
 		virtual bool IsVSync() const = 0;

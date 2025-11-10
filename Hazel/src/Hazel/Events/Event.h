@@ -47,7 +47,14 @@ namespace Hazel {
 // 为什么还要定义为virtual,不定义也行
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override { return category; }
 
-
+	/**
+	 * event回调流程
+	 * --->  GLFW产生事件  
+	 * --->  Window 类,内部保存 WindowData.EventCallback(event)
+	 * --->  Application (App框架层) SetEventCallback(BIND_EVENT_FN(OnEvent))
+	 * --->  OnEvent()调用 EventDispatcher 分发事件到各 Layer
+	 * --->  LayerStack每个 Layer 有 OnEvent()反向遍历调用 
+	 */
 	class Event
 	{
 	public:
