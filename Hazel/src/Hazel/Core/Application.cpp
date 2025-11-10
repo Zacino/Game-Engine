@@ -68,14 +68,17 @@ namespace Hazel
 			m_LastFrameTime = time;
 
             // 更新（正序：底层到顶层）
+            // HZ_CORE_INFO("==== on layer Update ====");
             for (Layer* layer : m_LayerStack)
 				layer->OnUpdate(timestep);
             
             m_ImGuiLayer->Begin();
+            // HZ_CORE_INFO("==== on imgui Update ====");
 			for (Layer* layer : m_LayerStack)
 				layer->OnImGuiRender();
 			m_ImGuiLayer->End();
 
+            // HZ_CORE_INFO("==== on Update ====");
             m_Window->OnUpdate();
         }
         
