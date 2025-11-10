@@ -13,7 +13,7 @@ private:
     /* data */
 public:
     ExampleLayer()
-    : Layer("Example"), m_Camera(-1.6f, 1.6f, -0.9f, 0.9f), m_CameraPosition(0.0f)
+    : Layer("Example"), m_CameraController(1280.0f / 720.0f)
     {
         m_VertexArray.reset(Hazel::VertexArray::Create());
 
@@ -140,28 +140,13 @@ public:
 
     void OnUpdate(Hazel::Timestep ts) override
 	{
-		if (Hazel::Input::IsKeyPressed(Hazel::Key::Left))
-			m_CameraPosition.x -= m_CameraMoveSpeed * ts;
-		else if (Hazel::Input::IsKeyPressed(Hazel::Key::Right))
-			m_CameraPosition.x += m_CameraMoveSpeed * ts;
+		m_CameraController.OnUpdate(ts);
 
-		if (Hazel::Input::IsKeyPressed(Hazel::Key::Up))
-			m_CameraPosition.y += m_CameraMoveSpeed * ts;
-		else if (Hazel::Input::IsKeyPressed(Hazel::Key::Down))
-			m_CameraPosition.y -= m_CameraMoveSpeed * ts;
-
-		if (Hazel::Input::IsKeyPressed(Hazel::Key::A))
-			m_CameraRotation += m_CameraRotationSpeed * ts;
-		if (Hazel::Input::IsKeyPressed(Hazel::Key::D))
-			m_CameraRotation -= m_CameraRotationSpeed * ts;
-
+        // render
 		Hazel::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 		Hazel::RenderCommand::Clear();
 
-		m_Camera.SetPosition(m_CameraPosition);
-		m_Camera.SetRotation(m_CameraRotation);
-
-		Hazel::Renderer::BeginScene(m_Camera);
+		Hazel::Renderer::BeginScene(m_CameraController.GetCamera());
 
 		glm::mat4 scale = glm::scale(glm::mat4(1.0f), glm::vec3(0.1f));
 
@@ -187,9 +172,9 @@ public:
 	}
 
     void OnEvent(Hazel::Event& e) override
-    {
-        // HZ_TRACE("{0}", e.ToString());
-    }
+	{
+		m_CameraController.OnEvent(e);
+	}
 
     virtual void OnImGuiRender() override
 	{
@@ -208,12 +193,7 @@ public:
 
         Hazel::Ref<Hazel::Texture2D> m_Texture, m_ChernoLogoTexture;
 
-        Hazel::OrthographicCamera m_Camera;
-        glm::vec3 m_CameraPosition;
-        float m_CameraMoveSpeed = 5.0f;
-
-        float m_CameraRotation = 0.0f;
-        float m_CameraRotationSpeed = 180.0f;
+        Hazel::OrthographicCameraController m_CameraController;
 
         glm::vec3 m_SquareColor = { 0.2f, 0.3f, 0.8f };
 };
